@@ -1,0 +1,150 @@
+body { margin: 0; }
+
+#triangle-dashboard {
+  color-scheme: light dark;
+  --screen: light-dark(#f5f6f0, #10130f);
+  --surface: light-dark(#fff, #171b16);
+  --muted-surface: light-dark(#f5f7ef, #1e231c);
+  --stroke: light-dark(#dce3d6, #2e372c);
+  --ink: light-dark(#181e16, #f2f5ec);
+  --muted: light-dark(#50604b, #a5b09e);
+  --accent: light-dark(#346520, #c3f481);
+  --negative: light-dark(#a52c35, #ffa097);
+  --positive-surface: light-dark(#e7f3d9, #283925);
+  --negative-surface: light-dark(#fbe8e8, #3c2423);
+  --selection: light-dark(#f0f6e8, #1d2a1b);
+  --mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  background: var(--screen);
+  color: var(--ink);
+  border: 1px solid var(--stroke);
+  border-radius: 18px;
+  overflow: hidden;
+  font: 14px/1.45 "Noto Sans Thai", system-ui, sans-serif;
+}
+#triangle-dashboard * { box-sizing: border-box; }
+#triangle-dashboard :is(h1,h2,p) { margin: 0; }
+#triangle-dashboard :is(input,select,button) { font: inherit; }
+#triangle-dashboard :is(button,select) { cursor: pointer; }
+#triangle-dashboard .arb-mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+#triangle-dashboard .arb-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 61px; padding: 10px 27px; background: var(--surface); border-bottom: 1px solid var(--stroke); }
+#triangle-dashboard .arb-brand { display: flex; align-items: center; gap: 10px; font-weight: 750; font-size: 15px; letter-spacing: -.025em; white-space: nowrap; }
+#triangle-dashboard .arb-brand-light { color: var(--accent); padding: 0 2px; }
+#triangle-dashboard .arb-logo { display: grid; place-content: center; width: 30px; height: 30px; border-radius: 8px; background: #c3f481; color: #142012; font: 800 22px/1 system-ui, sans-serif; }
+#triangle-dashboard .arb-tools { display: flex; align-items: center; gap: 10px; }
+#triangle-dashboard .arb-lang { display: inline-flex; padding: 2px; gap: 2px; background: var(--surface); border: 1px solid var(--stroke); border-radius: 30px; }
+#triangle-dashboard .arb-lang button { border: 0; background: transparent; color: var(--muted); font-size: 12px; font-weight: 700; padding: 4px 11px; border-radius: 30px; }
+#triangle-dashboard .arb-lang button[aria-pressed="true"] { background: #1d4ed8; color: #fff; }
+#triangle-dashboard .arb-theme { width: 32px; height: 32px; display: grid; place-content: center; border: 0; background: transparent; color: var(--ink); font-size: 18px; border-radius: 50%; }
+#triangle-dashboard :is(.arb-lang button,.arb-theme):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#triangle-dashboard .arb-demo { display: inline-flex; white-space: nowrap; align-items: center; gap: 7px; color: var(--muted); background: var(--muted-surface); border: 1px solid var(--stroke); border-radius: 30px; padding: 4px 10px; font-size: 12px; }
+#triangle-dashboard :is(.arb-demo,.arb-footer) > span:first-child { width: 6px; height: 6px; flex: 0 0 6px; border-radius: 50%; background: var(--accent); }
+#triangle-dashboard .arb-main { display: grid; gap: 18px; padding: 23px 26px 15px; }
+#triangle-dashboard .arb-intro { display: flex; justify-content: space-between; align-items: end; gap: 14px; }
+#triangle-dashboard h1 { font: 700 clamp(27px,4.8vw,45px)/1.05 system-ui,sans-serif; letter-spacing: -.065em; }
+#triangle-dashboard .arb-intro p { margin-top: 8px; color: var(--muted); font-size: 13px; }
+#triangle-dashboard .arb-exchange { display: grid; gap: 4px; min-width: 137px; }
+#triangle-dashboard .arb-exchange label { color: var(--muted); font-size: 11px; font-weight: 650; }
+#triangle-dashboard .arb-exchange select { min-height: 38px; width: 100%; background: var(--surface); border: 1px solid var(--stroke); color: var(--ink); border-radius: 8px; padding: 5px 9px; }
+#triangle-dashboard .arb-metrics { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; }
+#triangle-dashboard .arb-metric { display: grid; align-content: start; gap: 5px; padding: 13px 14px; background: var(--surface); border: 1px solid var(--stroke); border-radius: 11px; min-width: 0; }
+#triangle-dashboard .arb-label { font-size: 12px; color: var(--muted); }
+#triangle-dashboard .arb-value { font: 600 clamp(16px,2.5vw,26px)/1.13 var(--mono); letter-spacing: -.065em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+#triangle-dashboard .arb-value small { font-size: 11px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+#triangle-dashboard .arb-context { font-size: 11px; color: var(--muted); }
+#triangle-dashboard .arb-highlight {
+  background: radial-gradient(circle at 116% 90%, #c3f4811a 0 18%, transparent 18% 25%, #c3f4811c 25% 26%, transparent 26% 34%, #c3f4811c 34% 35%, transparent 35%), #203020;
+  border-color: #506648; color: #dcffa7;
+}
+#triangle-dashboard .arb-highlight :is(.arb-label,.arb-context) { color: #d4e6cb; }
+#triangle-dashboard .arb-highlight.arb-loss { background: #392524; border-color: #77504a; color: #ffc0b9; }
+#triangle-dashboard .arb-highlight.arb-loss :is(.arb-label,.arb-context) { color: #ead4d0; }
+#triangle-dashboard .arb-analysis { display: grid; grid-template-columns: minmax(0,2.38fr) minmax(211px,1fr); gap: 12px; }
+#triangle-dashboard .arb-panel { min-width: 0; background: var(--surface); border: 1px solid var(--stroke); border-radius: 12px; overflow: hidden; }
+#triangle-dashboard .arb-panel-head { display: flex; align-items: start; justify-content: space-between; gap: 10px; padding: 15px 16px; }
+#triangle-dashboard h2 { font-size: 15px; font-weight: 750; letter-spacing: -.015em; }
+#triangle-dashboard .arb-panel-head p { font-size: 11px; color: var(--muted); margin-top: 3px; }
+#triangle-dashboard .arb-pill { font-size: 11px; padding: 3px 7px; border-radius: 6px; background: var(--muted-surface); color: var(--muted); white-space: nowrap; }
+#triangle-dashboard .arb-flow { padding: 0 15px; display: grid; gap: 13px; grid-template-columns: repeat(4,minmax(0,1fr)); }
+#triangle-dashboard .arb-node { position: relative; min-width: 0; display: grid; align-content: start; justify-items: start; gap: 5px; padding: 10px 8px 9px; background: var(--muted-surface); border: 1px solid var(--stroke); border-radius: 8px; }
+#triangle-dashboard .arb-node:not(:last-child)::after { content: "›"; position: absolute; right: -12px; top: 49%; line-height: 1; transform: translateY(-50%); color: var(--accent); font: 600 16px/1 monospace; }
+#triangle-dashboard .arb-node:last-child { border-color: var(--accent); background: var(--selection); }
+#triangle-dashboard .arb-stage { font-size: 11px; color: var(--muted); }
+#triangle-dashboard .arb-asset { display: flex; gap: 5px; align-items: center; font: 700 12px/1.25 system-ui,sans-serif; }
+#triangle-dashboard .arb-coin { display: inline-grid; width: 23px; height: 23px; flex: 0 0 23px; place-items: center; border-radius: 50%; font: 700 14px/1 system-ui,sans-serif; }
+#triangle-dashboard .arb-coin[data-coin="BTC"] { background: #f5bd63; color: #382305; }
+#triangle-dashboard .arb-coin[data-coin="XRP"] { background: light-dark(#dce2ec,#dae2ee); color: #233247; }
+#triangle-dashboard .arb-coin[data-coin="ETH"] { background: #c5c7fa; color: #272d69; }
+#triangle-dashboard .arb-coin[data-coin="USDT"] { background: #a2dfc7; color: #194039; }
+#triangle-dashboard .arb-coin[data-coin="BNB"] { background: #f1d66f; color: #382d10; }
+#triangle-dashboard .arb-node .arb-mono { font-size: 11px; letter-spacing: -.04em; overflow-wrap: anywhere; max-width: 100%; }
+#triangle-dashboard .arb-prices { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin: 13px 15px; border-top: 1px solid var(--stroke); }
+#triangle-dashboard .arb-price { min-width: 0; padding: 8px 6px 0; }
+#triangle-dashboard .arb-price + .arb-price { border-left: 1px solid var(--stroke); padding-left: 9px; }
+#triangle-dashboard .arb-price strong { display: block; font-size: 11px; font-weight: 680; color: var(--muted); }
+#triangle-dashboard .arb-price span { display: block; margin-top: 2px; font-size: 11px; overflow-wrap: anywhere; }
+#triangle-dashboard .arb-settings { display: flex; flex-direction: column; }
+#triangle-dashboard .arb-settings .arb-panel-head { padding-bottom: 8px; }
+#triangle-dashboard .arb-field { display: grid; gap: 4px; padding: 0 15px; margin-bottom: 7px; }
+#triangle-dashboard .arb-field label { color: var(--muted); font-size: 11px; }
+#triangle-dashboard .arb-input-wrap { display: flex; align-items: center; background: var(--muted-surface); border: 1px solid var(--stroke); border-radius: 7px; padding-right: 8px; color: var(--muted); font: 11px var(--mono); }
+#triangle-dashboard .arb-input-wrap:focus-within { border-color: var(--accent); }
+#triangle-dashboard .arb-input-wrap input { background: transparent; color: var(--ink); border: 0; border-radius: 7px; min-width: 0; width: 100%; padding: 5px 4px 5px 8px; font: 13px var(--mono); min-height: 31px; }
+#triangle-dashboard .arb-fee-total { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2px 8px; border-top: 1px solid var(--stroke); margin: auto 15px 0; padding: 8px 0 10px; color: var(--muted); font-size: 11px; }
+#triangle-dashboard .arb-fee-total strong { color: var(--ink); font-weight: 600; white-space: nowrap; }
+#triangle-dashboard #arb-error { color: var(--negative); font-size: 11px; padding: 0 15px 8px; }
+#triangle-dashboard .arb-count { color: var(--muted); font-size: 11px; white-space: nowrap; padding-top: 3px; }
+#triangle-dashboard table { border-collapse: collapse; width: 100%; table-layout: fixed; }
+#triangle-dashboard th { background: var(--muted-surface); color: var(--muted); font-size: 11px; font-weight: 600; }
+#triangle-dashboard :is(td,th) { text-align: right; padding: 8px 13px; border-top: 1px solid var(--stroke); overflow-wrap: anywhere; }
+#triangle-dashboard :is(td,th):first-child { text-align: left; width: 34%; padding-left: 16px; }
+#triangle-dashboard :is(td,th):last-child { padding-right: 16px; }
+#triangle-dashboard td { font-size: 12px; }
+#triangle-dashboard tr.arb-selected { background: var(--selection); }
+#triangle-dashboard .arb-route-button { border: 0; background: transparent; color: var(--ink); min-height: 26px; padding: 0; text-align: left; display: inline-flex; align-items: center; gap: 6px; }
+#triangle-dashboard .arb-route-button:focus-visible { outline-offset: 3px; }
+#triangle-dashboard .arb-radio { width: 12px; height: 12px; flex: 0 0 12px; border: 1px solid var(--muted); border-radius: 50%; }
+#triangle-dashboard [aria-pressed="true"] .arb-radio { border-color: var(--accent); background: radial-gradient(circle, var(--accent) 0 43%, transparent 47%); }
+#triangle-dashboard .arb-route-text { display: flex; gap: 4px 6px; align-items: center; flex-wrap: wrap; font: 650 12px/1.3 system-ui,sans-serif; }
+#triangle-dashboard .arb-route-arrow { color: var(--muted); }
+#triangle-dashboard .arb-tag { display: inline-block; background: var(--muted-surface); color: var(--muted); border-radius: 5px; padding: 2px 5px; }
+#triangle-dashboard .arb-tag.arb-up { color: var(--accent); background: var(--positive-surface); }
+#triangle-dashboard .arb-tag.arb-down { color: var(--negative); background: var(--negative-surface); }
+#triangle-dashboard .arb-footer { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 11px; }
+#triangle-dashboard .arb-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+@media (max-width: 740px) {
+  #triangle-dashboard .arb-analysis { grid-template-columns: 1fr; }
+  #triangle-dashboard .arb-settings { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #triangle-dashboard .arb-settings :is(.arb-panel-head,.arb-fee-total,#arb-error) { grid-column: 1/-1; }
+  #triangle-dashboard .arb-settings .arb-field + .arb-field { padding-left: 0; }
+}
+@media (max-width: 560px) {
+  #triangle-dashboard .arb-top { min-height: 51px; padding-inline: 12px; }
+  #triangle-dashboard .arb-main { padding: 13px 11px; gap: 12px; }
+  #triangle-dashboard .arb-intro { align-items: start; flex-direction: column; gap: 7px; }
+  #triangle-dashboard .arb-exchange { grid-template-columns: auto minmax(105px,1fr); justify-content: start; align-items: center; gap: 8px; }
+  #triangle-dashboard .arb-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; }
+  #triangle-dashboard .arb-metric { padding: 9px; }
+  #triangle-dashboard .arb-panel-head { padding: 11px 10px; }
+  #triangle-dashboard .arb-flow { padding: 0 9px; gap: 9px; }
+  #triangle-dashboard .arb-node { padding: 7px 4px; }
+  #triangle-dashboard .arb-node:not(:last-child)::after { right: -9px; }
+  #triangle-dashboard .arb-asset { gap: 3px; font-size: 11px; }
+  #triangle-dashboard .arb-coin { width: 17px; height: 17px; flex-basis: 17px; font-size: 11px; }
+  #triangle-dashboard .arb-prices { margin: 10px 9px; }
+  #triangle-dashboard :is(th,td) { padding-inline: 4px; }
+  #triangle-dashboard :is(td,th):first-child { width: 36%; padding-left: 7px; }
+  #triangle-dashboard :is(td,th):last-child { padding-right: 6px; }
+  #triangle-dashboard .arb-route-text { gap: 2px 3px; font-size: 11px; }
+  #triangle-dashboard .arb-route-button { gap: 4px; }
+  #triangle-dashboard td { font-size: 11px; }
+}
+@media (max-width: 380px) {
+  #triangle-dashboard .arb-flow { grid-template-columns: 1fr; }
+  #triangle-dashboard .arb-node { grid-template-columns: minmax(50px,.75fr) minmax(45px,1fr) minmax(0,2fr); align-items: center; padding-inline: 8px; }
+  #triangle-dashboard .arb-node .arb-mono { justify-self: end; }
+  #triangle-dashboard .arb-node:not(:last-child)::after { left: 50%; right: auto; top: auto; bottom: -12px; transform: rotate(90deg); }
+}
+@media (pointer: coarse) {
+  #triangle-dashboard :is(.arb-input-wrap input,.arb-exchange select) { min-height: 44px; font-size: 16px; }
+  #triangle-dashboard .arb-route-button { min-height: 44px; }
+}

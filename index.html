@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Triangular Arbitrage</title>
+</head>
+<body>
+<div id="triangle-dashboard" lang="th">
+  <header class="arb-top">
+    <div class="arb-brand"><span class="arb-logo" aria-hidden="true">△</span><span>Triad<span class="arb-brand-light"> / </span>Markets</span></div>
+    <div class="arb-tools">
+      <span class="arb-demo"><span aria-hidden="true"></span><span data-i18n="demo">ข้อมูลจำลอง</span></span>
+      <div class="arb-lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="th" aria-pressed="true">TH</button>
+      </div>
+      <button type="button" class="arb-theme" id="arb-theme" aria-pressed="false"><span aria-hidden="true">☾</span></button>
+    </div>
+  </header>
+  <main class="arb-main">
+    <div class="arb-intro">
+      <div>
+        <h1 lang="en">Triangular Arbitrage</h1>
+        <p data-i18n="subtitle">เปรียบเทียบเส้นทางแลกเหรียญ 3 ขั้นบน Exchange เดียว</p>
+      </div>
+      <div class="arb-exchange">
+        <label for="arb-exchange">Exchange</label>
+        <select id="arb-exchange">
+          <option value="0">Binance 1</option>
+          <option value="1">Binance 2</option>
+          <option value="2">Binance 3</option>
+        </select>
+      </div>
+    </div>
+    <section class="arb-metrics" data-i18n-aria="summary" aria-label="สรุปผลการแลก">
+      <div class="arb-metric">
+        <span class="arb-label" data-i18n="startAmount">เงินตั้งต้น</span>
+        <div class="arb-value"><span id="arb-start-val">0.01000000</span> <small>BTC</small></div>
+        <span class="arb-context" data-i18n="beforeSwap">ยอดก่อนเริ่มแลก</span>
+      </div>
+      <div class="arb-metric">
+        <span class="arb-label" data-i18n="grossAmount">ยอดก่อนหักค่าธรรมเนียม</span>
+        <div class="arb-value"><span id="arb-gross">0.01010000</span> <small>BTC</small></div>
+        <span id="arb-gross-return" class="arb-context arb-mono">+1.000%</span>
+      </div>
+      <div class="arb-metric">
+        <span class="arb-label" data-i18n="netAmount">ยอดหลังหักค่าธรรมเนียม</span>
+        <div class="arb-value"><span id="arb-net">0.01006973</span> <small>BTC</small></div>
+        <span class="arb-context" data-i18n="allFees">หักค่าธรรมเนียมครบ 3 ขั้น</span>
+      </div>
+      <div class="arb-metric arb-highlight">
+        <span class="arb-label" data-i18n="netReturn">ผลตอบแทนสุทธิ</span>
+        <div class="arb-value" id="arb-net-return">+0.697%</div>
+        <span id="arb-net-profit" class="arb-context arb-mono">+0.00006973 BTC</span>
+      </div>
+    </section>
+    <div class="arb-analysis">
+      <section class="arb-panel">
+        <div class="arb-panel-head">
+          <div><h2 data-i18n="selectedRoute">เส้นทางที่เลือก</h2><p data-i18n="selectedRouteSub">ยอดรับหลังหักค่าธรรมเนียมในแต่ละขั้น</p></div>
+          <span class="arb-pill arb-mono" id="arb-route-id">R-01</span>
+        </div>
+        <div class="arb-flow" id="arb-flow"></div>
+        <div class="arb-prices" id="arb-prices" data-i18n-aria="ratesLabel" aria-label="อัตราแลกเปลี่ยนในแต่ละขั้น"></div>
+      </section>
+      <section class="arb-panel arb-settings">
+        <div class="arb-panel-head"><h2 data-i18n="settings">ตั้งค่าจำลอง</h2></div>
+        <div class="arb-field">
+          <label for="arb-amount" data-i18n="startAmount">เงินตั้งต้น</label>
+          <span class="arb-input-wrap"><input id="arb-amount" data-i18n-aria="amountLabel" aria-label="เงินตั้งต้น (BTC)" type="number" min="0.00000001" max="1000000" step="0.00000001" value="0.01" inputmode="decimal"><span aria-hidden="true">BTC</span></span>
+        </div>
+        <div class="arb-field">
+          <label for="arb-fee" data-i18n="feePerStep">ค่าธรรมเนียมต่อขั้น</label>
+          <span class="arb-input-wrap"><input id="arb-fee" data-i18n-aria="feeLabel" aria-label="ค่าธรรมเนียมต่อขั้น (%)" type="number" min="0" max="99.99" step="0.01" value="0.10" inputmode="decimal"><span aria-hidden="true">%</span></span>
+        </div>
+        <p id="arb-error" role="alert" hidden></p>
+        <div class="arb-fee-total"><span data-i18n="totalFee">ค่าธรรมเนียมรวมเทียบเป็น BTC</span><strong class="arb-mono" id="arb-total-fee">0.00003027 BTC</strong></div>
+      </section>
+    </div>
+    <section class="arb-panel arb-market">
+      <div class="arb-panel-head">
+        <div><h2 data-i18n="compare">เปรียบเทียบเส้นทาง</h2><p data-i18n="compareSub">เลือกเส้นทางเพื่อดูรายละเอียดการแลก</p></div>
+        <span class="arb-count" id="arb-route-count">4 เส้นทาง</span>
+      </div>
+      <table>
+        <thead><tr><th scope="col" data-i18n="colRoute">เส้นทาง</th><th scope="col" data-i18n="colGross">ผลตอบแทนก่อนหักค่าธรรมเนียม</th><th scope="col" data-i18n="netReturn">ผลตอบแทนสุทธิ</th><th scope="col" data-i18n="colProfit">กำไร / ขาดทุน (BTC)</th></tr></thead>
+        <tbody id="arb-routes"></tbody>
+      </table>
+    </section>
+    <footer class="arb-footer"><span class="arb-source-dot" aria-hidden="true"></span><span data-i18n="footer">แบบจำลองใช้ราคาและค่าธรรมเนียมคงที่ตลอดเส้นทาง</span></footer>
+    <p class="arb-sr" id="arb-announcement" aria-live="polite"></p>
+  </main>
+</div>
+<script type="module" src="/src/main.js"></script>
+
+</body>
+</html>
